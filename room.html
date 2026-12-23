@@ -14,16 +14,16 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
 #top{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;
   padding:calc(env(safe-area-inset-top) + 54px) 16px 14px;text-align:right;
   background:linear-gradient(to bottom,rgba(3,5,9,.86),rgba(3,5,9,.3) 60%,rgba(3,5,9,0))}
-#top .k{color:rgba(255,255,255,.6);font-size:9.5px;letter-spacing:.1em}
+#top .k{color:rgba(255,255,255,.86);font-size:12.5px;letter-spacing:0}
 #top .r{color:#fff;font-size:18px;font-weight:600;margin-top:3px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
-#top .dim{color:rgba(255,255,255,.66);font-size:10.5px;letter-spacing:.02em;margin-top:5px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-#top .e{color:rgba(255,255,255,.5);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+#top .dim{color:rgba(255,255,255,.88);font-size:12.5px;letter-spacing:0;margin-top:5px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+#top .e{color:rgba(255,255,255,.82);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
 #back{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:26;
   display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;
   background:rgba(12,13,16,.66);border:1px solid rgba(255,255,255,.15);color:#fff;
   font-size:12px;font-weight:600;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 #nav{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:24;display:flex;gap:8px}
-#nav #cnt{color:rgba(255,255,255,.72);font-size:11px;align-self:center;padding:0 6px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#nav #cnt{color:#fff;font-size:12.5px;align-self:center;padding:4px 8px;border-radius:8px;background:rgba(10,11,13,.55);text-shadow:0 1px 6px rgba(0,0,0,.85)}
 #nav a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;
   background:rgba(12,13,16,.7);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:17px;
   text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
   background:rgba(12,13,16,.74);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:opacity .2s}
 #pill .a{color:#fff;font-size:12px;font-weight:600}
-#pill .e{color:rgba(255,255,255,.45);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+#pill .e{color:rgba(255,255,255,.85);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
 body.sheeton #pill{opacity:0;pointer-events:none}
 #sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:78vh;display:flex;flex-direction:column;
   background:rgba(10,11,13,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -80,7 +80,8 @@ body.sheeton #pill{opacity:0;pointer-events:none}
 .hs.edge .arw{display:inline-block}
 .psv-container{background:#0b0c10}
 </style></head><body>
-<div id="pano"></div>
+<div id="pano" aria-hidden="true"></div>
+<main>
 <a id="back" href="opening.html"><span style="font-size:15px">→</span><span class="ar">المبنى</span></a>
 <div id="top">
   <div class="k ar">زد ويست · عمارة E5</div>
@@ -92,7 +93,7 @@ body.sheeton #pill{opacity:0;pointer-events:none}
 <div id="pill"><div class="a ar">المخطط والمساحات</div><div class="e">Plan &amp; areas</div></div>
 <div id="sheet">
   <div class="hd"><div class="t ar">عمارة E5 · دور نموذجي · ⁦166⁩ م²</div><div class="c ar">بروشور المطوّر · صفحة 39</div></div>
-  <div id="sheetBody">
+  <div id="sheetBody" tabindex="0" role="region" aria-label="المخطط والمساحات">
     <div class="plan"><img src="plate.png" alt="مخطط الدور النموذجي 3 غرف نوم، عمارة E5"></div>
     <div class="ceil ar">ارتفاع السقف الصافي 2.9 م · مساحات الغرف كما وردت في جدول المطور</div>
     <div class="avail ar">ثلاث غرف لها مشهد داخلي (المظللة) · التسع الباقية بلا مشهد · اضغط غرفة للانتقال إليها</div>
@@ -116,6 +117,7 @@ body.sheeton #pill{opacity:0;pointer-events:none}
     <div class="e2">Areas and room schedule from the developer's brochure, file p.39, 3 BED STANDARD, 166 m². Interior views are a representation of the unit, not the developer's photographs: the brochure contains no interior images of E5.</div>
   </div>
 </div>
+</main>
 <script src="vendor/three147.min.js"></script>
 <script src="vendor/uevent.js"></script>
 <script src="vendor/photo-sphere-viewer.js"></script>
