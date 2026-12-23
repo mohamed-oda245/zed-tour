@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<title>زد ويست · عمارة E5</title>
+<style>
+html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.ar{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;unicode-bidi:plaintext}
+#pano{position:fixed;inset:0;background-color:#0b0c10;background-repeat:no-repeat;
+  background-size:cover;background-position:50% 50%;touch-action:none;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .22s linear}
+#top{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none;
+  padding:calc(env(safe-area-inset-top) + 54px) 16px 14px;text-align:right;
+  background:linear-gradient(to bottom,rgba(3,5,9,.86),rgba(3,5,9,.3) 60%,rgba(3,5,9,0))}
+#top .k{color:rgba(255,255,255,.6);font-size:9.5px;letter-spacing:.1em}
+#top .r{color:#fff;font-size:18px;font-weight:600;margin-top:3px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+#top .dim{color:rgba(255,255,255,.66);font-size:10.5px;letter-spacing:.02em;margin-top:5px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#top .e{color:rgba(255,255,255,.5);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+#back{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:26;
+  display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;
+  background:rgba(12,13,16,.66);border:1px solid rgba(255,255,255,.15);color:#fff;
+  font-size:12px;font-weight:600;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#nav{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:24;display:flex;gap:8px}
+#nav #cnt{color:rgba(255,255,255,.72);font-size:11px;align-self:center;padding:0 6px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+#nav a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;
+  background:rgba(12,13,16,.7);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:17px;
+  text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#pill{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:25;cursor:pointer;
+  background:rgba(12,13,16,.74);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:opacity .2s}
+#pill .a{color:#fff;font-size:12px;font-weight:600}
+#pill .e{color:rgba(255,255,255,.45);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+body.sheeton #pill{opacity:0;pointer-events:none}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:78vh;display:flex;flex-direction:column;
+  background:rgba(10,11,13,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,255,255,.12);border-radius:20px 20px 0 0;
+  transform:translateY(102%);transition:transform .34s cubic-bezier(.22,.8,.2,1)}
+#sheet.on{transform:translateY(0)}
+.hd{flex:0 0 auto;background:#0a0b0d;padding:12px 16px 9px;border-bottom:1px solid rgba(255,255,255,.09)}
+.hd .t{color:#fff;font-size:13.5px;font-weight:600;line-height:1.3}
+.hd .c{color:rgba(255,255,255,.45);font-size:9.5px;margin-top:2px}
+#sheetBody{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.plan{background:#f4f4f4;border-radius:8px;padding:6px;box-sizing:border-box;margin-bottom:12px}
+.plan img{width:100%;display:block;border-radius:4px}
+.ceil{color:rgba(255,255,255,.42);font-size:9px;margin:0 0 9px;line-height:1.5}
+.avail{color:rgba(255,255,255,.5);font-size:9.5px;margin:2px 0 7px}
+.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:2px}
+.r{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:rgba(255,255,255,.76);
+  border-bottom:1px solid rgba(255,255,255,.07);padding:3px 2px;line-height:1.5;border-radius:4px}
+.r.live{cursor:pointer;background:rgba(255,198,120,.12);border:1px solid rgba(255,198,120,.45);border-radius:7px;padding:5px 6px}
+.r.live:active{background:rgba(255,198,120,.2)}
+.r.live .n{color:#ffc678}
+.r.live .ar{color:#fff;font-weight:600}
+.r.live .ar::before{content:"\25CF";color:#ffc678;font-size:6px;vertical-align:2px;margin-inline-end:4px}
+.r.dead{opacity:.28}
+.r.dead .ar{color:rgba(255,255,255,.55)}
+.r .n{color:rgba(255,255,255,.34);font-variant-numeric:tabular-nums}
+.r .v{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
+.r.here{background:rgba(255,198,120,.14);border-bottom-color:rgba(255,198,120,.4)}
+#disclaim{flex:0 0 auto;background:#0a0b0d;border-top:1px solid rgba(255,255,255,.1);padding:9px 16px calc(env(safe-area-inset-bottom) + 12px);line-height:1.65}
+#disclaim .e2{color:rgba(255,255,255,.4);font-size:8px;letter-spacing:.02em;direction:ltr;line-height:1.6}
+#disclaim .a{color:rgba(255,255,255,.8);font-size:10px;margin-top:4px;line-height:1.7}
+</style>
+<link rel="stylesheet" href="vendor/photo-sphere-viewer.css">
+<style>
+#pano{background-size:cover;background-position:50% 50%}
+#hs{position:fixed;inset:0;pointer-events:none;z-index:22}
+.hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;
+  display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;
+  background:rgba(12,13,16,.72);border:1px solid rgba(255,255,255,.22);color:#fff;
+  font-size:11.5px;font-weight:600;white-space:nowrap;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,0,0,.45);
+  transition:opacity .2s}
+.hs .dot{width:6px;height:6px;border-radius:50%;background:#ffc678;box-shadow:0 0 0 4px rgba(255,198,120,.18)}
+.hs .arw{display:none;font-size:14px;line-height:1;color:#ffc678;font-weight:700}
+.hs.edge{background:rgba(12,13,16,.82);border-color:rgba(255,198,120,.5);padding:7px 10px}
+.hs.edge .dot{display:none}
+.hs.edge .arw{display:inline-block}
+.psv-container{background:#0b0c10}
+</style></head><body>
+<div id="pano"></div>
+<a id="back" href="index.html"><span style="font-size:15px">→</span><span class="ar">المبنى</span></a>
+<div id="top">
+  <div class="k ar">زد ويست · عمارة E5</div>
+  <div class="r ar" id="rn">المعيشة والسفرة</div>
+  <div class="e" id="re">Living &amp; dining</div>
+  <div class="dim" id="rd">7.60 × 4.75 م · 36.1 م²</div>
+</div>
+<div id="nav"><a id="prev" href="#">‹</a><a id="next" href="#">›</a><span id="cnt" class="ar">1 من 3</span></div>
+<div id="pill"><div class="a ar">المخطط والمساحات</div><div class="e">Plan &amp; areas</div></div>
+<div id="sheet">
+  <div class="hd"><div class="t ar">عمارة E5 · دور نموذجي · ⁦166⁩ م²</div><div class="c ar">بروشور المطوّر · صفحة 39</div></div>
+  <div id="sheetBody">
+    <div class="plan"><img src="plate.png" alt="مخطط الدور النموذجي 3 غرف نوم، عمارة E5"></div>
+    <div class="ceil ar">ارتفاع السقف الصافي 2.9 م · مساحات الغرف كما وردت في جدول المطور</div>
+    <div class="avail ar">ثلاث غرف لها مشهد داخلي (المظللة) · التسع الباقية بلا مشهد · اضغط غرفة للانتقال إليها</div>
+    <div class="rows">
+      <div class="r dead" data-room="01"><span class="n">01</span><span class="ar">مدخل</span><span class="v">⁦1.80×2.50⁩</span></div>
+      <div class="r dead" data-room="07"><span class="n">07</span><span class="ar">غرفة نوم 3</span><span class="v">⁦3.30×4.00⁩</span></div>
+      <div class="r live" data-room="02"><span class="n">02</span><span class="ar">معيشة وسفرة</span><span class="v">⁦7.60×4.75⁩</span></div>
+      <div class="r dead" data-room="08"><span class="n">08</span><span class="ar">حمام 2</span><span class="v">⁦3.20×1.95⁩</span></div>
+      <div class="r live" data-room="03"><span class="n">03</span><span class="ar">غرفة نوم رئيسية</span><span class="v">⁦3.95×4.00⁩</span></div>
+      <div class="r dead" data-room="09"><span class="n">09</span><span class="ar">حمام ضيوف</span><span class="v">⁦1.20×2.75⁩</span></div>
+      <div class="r dead" data-room="04"><span class="n">04</span><span class="ar">غرفة ملابس رئيسية</span><span class="v">⁦3.10×1.95⁩</span></div>
+      <div class="r live" data-room="10"><span class="n">10</span><span class="ar">مطبخ</span><span class="v">⁦2.20×3.10⁩</span></div>
+      <div class="r dead" data-room="05"><span class="n">05</span><span class="ar">حمام رئيسي</span><span class="v">⁦2.70×2.10⁩</span></div>
+      <div class="r dead" data-room="11"><span class="n">11</span><span class="ar">تراس</span><span class="v">⁦3.55×1.70⁩</span></div>
+      <div class="r dead" data-room="06"><span class="n">06</span><span class="ar">غرفة نوم 2</span><span class="v">⁦3.25×4.00⁩</span></div>
+      <div class="r dead" data-room="12"><span class="n">12</span><span class="ar">ممر</span><span class="v">⁦3.40×1.20⁩</span></div>
+    </div>
+  </div>
+  <div id="disclaim">
+    <div class="a ar">المساحات وجدول الغرف من بروشور المطوّر، صفحة 39 من الملف، النموذج القياسي 166 م². مجموع الغرف الاثنتي عشرة لا يساوي المساحة الكلية 166 م²، والرقمان من البروشور. المشاهد الداخلية تمثيل للوحدة وليست صورًا للمطوّر، فالبروشور لا يحتوي على أي صورة داخلية لوحدة E5.</div>
+    <div class="e2">Areas and room schedule from the developer's brochure, file p.39, 3 BED STANDARD, 166 m². Interior views are a representation of the unit, not the developer's photographs: the brochure contains no interior images of E5.</div>
+  </div>
+</div>
+<script src="vendor/three147.min.js"></script>
+<script src="vendor/uevent.js"></script>
+<script src="vendor/photo-sphere-viewer.js"></script>
+<script src="tex.js"></script>
+<script>
+/* Room viewer: the equirect is mapped onto the inside of a sphere and the camera
+   sits at its centre, so verticals stay vertical and the glazing head is level.
+   If WebGL is missing, the same frame is shown as a still and dragging pans the
+   flat equirect instead. */
+var ROOMS={
+ '02':{ar:'المعيشة والسفرة',en:'Living &amp; dining',img:'living-eg.png',long:-162,lat:2,door:{long:-170,lat:2},tour:true,dim:'⁦7.60 × 4.75⁩ م · ⁦36.1⁩ م²'},
+ '03':{ar:'غرفة نوم رئيسية',en:'Master bedroom',img:'bedroom-eg.png',long:-40,lat:0,door:{long:-141,lat:10},dim:'⁦3.95 × 4.00⁩ م · ⁦15.8⁩ م²'},
+ '10':{ar:'مطبخ',en:'Kitchen',img:'kitchen-eg.png',long:45,lat:-2,door:{long:-144,lat:6},dim:'⁦2.20 × 3.10⁩ م · ⁦6.8⁩ م²'}
+};
+var ORDER=['02','03','10'];
+var q=new URLSearchParams(location.search), key=ROOMS[q.get('r')]?q.get('r'):'02';
+var pano=document.getElementById('pano'), sheet=document.getElementById('sheet'), pill=document.getElementById('pill');
+function paint(k){
+  var R=ROOMS[k];
+  document.getElementById('rn').innerHTML=R.ar;
+  document.getElementById('re').innerHTML=R.en;
+  document.getElementById('rd').textContent=R.dim;
+  document.title='زد ويست · عمارة E5 · '+R.ar;
+  Array.prototype.forEach.call(document.querySelectorAll('.r'),function(r){
+    r.classList.toggle('here', r.dataset.room===k);
+  });
+  var i=ORDER.indexOf(k);
+  document.getElementById('prev').href='room.html?r='+ORDER[(i+1)%ORDER.length];
+  document.getElementById('next').href='room.html?r='+ORDER[(i+ORDER.length-1)%ORDER.length];
+  document.getElementById('prev').dataset.room=ORDER[(i+1)%ORDER.length];
+  document.getElementById('next').dataset.room=ORDER[(i+ORDER.length-1)%ORDER.length];
+  document.getElementById('cnt').textContent='\u2066'+(i+1)+'\u2069 من 3';
+}
+paint(key);
+function open(){sheet.classList.add('on');document.body.classList.add('sheeton');}
+function close(){sheet.classList.remove('on');document.body.classList.remove('sheeton');}
+pill.addEventListener('click',open);
+addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+Array.prototype.forEach.call(document.querySelectorAll('.r'),function(r){
+  r.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    if(r.classList.contains('live')){location.href='room.html?r='+r.dataset.room;}
+  });
+});
+
+var R=ROOMS[key];
+var hsLayer=document.createElement('div'); hsLayer.id='hs'; document.body.appendChild(hsLayer);
+var viewer=null, usingGL=false;
+
+function poster(k){ if(window.POSTER&&POSTER[k]) pano.style.backgroundImage='url('+POSTER[k]+')'; }
+function canGL(){
+  try{var c=document.createElement('canvas');
+    return !!(window.THREE&&window.PhotoSphereViewer&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}
+  catch(e){return false;}
+}
+poster(key);
+
+var D2R=Math.PI/180, R2D=180/Math.PI;
+function norm(d){ while(d>180)d-=360; while(d<-180)d+=360; return d; }
+function placeHotspots(){
+  if(!viewer||!usingGL) return;
+  try{
+  var p0=viewer.getPosition(), pos={longitude:norm(p0.longitude*R2D), latitude:p0.latitude*R2D};
+  var fov=viewer.dataHelper.zoomLevelToFov(viewer.getZoomLevel());
+  var hf=viewer.dataHelper.vFovToHFov(fov);
+  var vw=innerWidth, vh=innerHeight;
+  var tH=Math.tan(hf/2*D2R), tV=Math.tan(fov/2*D2R);
+  Array.prototype.forEach.call(hsLayer.children,function(el){
+    var dl=norm(parseFloat(el.dataset.long)-pos.longitude);
+    var dp=parseFloat(el.dataset.lat)-pos.latitude;
+    /* On screen when the doorway itself is inside the frustum. Otherwise the chip
+       moves to the screen edge on the doorway's true bearing, so it never floats
+       over a wall or a window it has nothing to do with. */
+    var inside=(Math.abs(dl)<hf/2-2)&&(Math.abs(dp)<fov/2-2)&&!el.dataset.tour;
+    el.classList.toggle('edge',!inside);
+    var arw=el.querySelector('.arw');
+    var x,y;
+    if(inside){ arw.textContent=''; }
+    else { arw.textContent=(dl>0)?'\u203a':'\u2039'; }
+    var w=el.offsetWidth||120, h=el.offsetHeight||34;   /* after the class swap, so the width is real */
+    if(inside){
+      x=vw/2+Math.tan(dl*D2R)/tH*(vw/2);
+      y=vh/2-Math.tan(dp*D2R)/tV*(vh/2);
+    }else{
+      var dpx=Math.max(-60,Math.min(60,dp));
+      y=vh/2-Math.tan(dpx*D2R)/tV*(vh/2);
+      x=(dl>0)?(vw-w/2-10):(w/2+10);
+    }
+    x=Math.max(w/2+8,Math.min(vw-w/2-8,x));
+    y=Math.max(h/2+66,Math.min(vh-h/2-84,y));
+    el.style.left=x+'px'; el.style.top=y+'px';
+    el.style.opacity='1'; el.style.pointerEvents='auto';
+  });
+  }catch(e){window.__hserr=e.message;}
+}
+function paintHotspots(k){
+  hsLayer.innerHTML='';
+  var i=ORDER.indexOf(k), nk=ORDER[(i+1)%ORDER.length];
+  var d=ROOMS[k].door;
+  var h=document.createElement('div'); h.className='hs';
+  h.setAttribute('role','button'); h.setAttribute('tabindex','0');
+  h.setAttribute('aria-label',ROOMS[nk].ar);
+  h.innerHTML='<span class="dot"></span><span class="ar">'+ROOMS[nk].ar+'</span><span class="arw" dir="ltr"></span>';
+  h.dataset.long=d.long; h.dataset.lat=d.lat; h.dataset.room=nk;
+  if(ROOMS[k].tour){ h.dataset.tour='1'; h.innerHTML='<span class="dot"></span><span class="ar">التالي · '+ROOMS[nk].ar+'</span><span class="arw" dir="ltr"></span>'; }
+  h.addEventListener('click',function(ev){ev.stopPropagation();goScene(nk);});
+  hsLayer.appendChild(h);
+  placeHotspots();
+}
+function goScene(k){
+  if(!ROOMS[k]) return;
+  key=k; var N=ROOMS[k];
+  paint(k); poster(k);
+  if(viewer&&usingGL){
+    var pr=viewer.setPanorama(TEX[k],{longitude:N.long*D2R,latitude:N.lat*D2R,zoom:27,transition:true,showLoader:false});
+    /* The crossfade moves the camera when it ends (PSV applies the position on the
+       animation's last frame). Read the position back and keep correcting until the
+       camera is where the room says it should be, then re-place the hotspot. */
+    var tries=0;
+    var settle=function(){
+      var q=viewer.getPosition();
+      var dl=Math.abs(norm(q.longitude*R2D-N.long)), dp=Math.abs(q.latitude*R2D-N.lat);
+      if(dl>0.6||dp>0.6) viewer.rotate({longitude:N.long*D2R,latitude:N.lat*D2R});
+      tries++;
+      if(tries<8&&(dl>0.6||dp>0.6)){ setTimeout(settle,160); } else { placeHotspots(); }
+    };
+    if(pr&&pr.then){ pr.then(settle).catch(settle); } else { setTimeout(settle,300); }
+  }
+  paintHotspots(k);
+  try{ history.replaceState(null,'','room.html?r='+k); }catch(e){}
+}
+['prev','next'].forEach(function(id){
+  var a=document.getElementById(id);
+  a.addEventListener('click',function(e){ e.preventDefault(); if(this.dataset.room) goScene(this.dataset.room); });
+});
+
+if(canGL()){
+  try{
+    viewer=new PhotoSphereViewer.Viewer({
+      container:pano, panorama:TEX[key], navbar:false, caption:'', loadingTxt:'',
+      canvasBackground:'transparent',
+      defaultLong:R.long*D2R, defaultLat:R.lat*D2R, defaultZoomLvl:27, minFov:55, maxFov:100,
+      touchmoveTwoFingers:false, mousewheel:false, keyboard:false, moveSpeed:1, moveInertia:true
+    });
+    usingGL=true;
+    viewer.on('ready',function(){ placeHotspots(); });
+    setTimeout(placeHotspots,400); setTimeout(placeHotspots,1200);
+    viewer.on('position-updated',placeHotspots);
+    viewer.on('zoom-updated',placeHotspots);
+    addEventListener('resize',placeHotspots);
+  }catch(e){ viewer=null; usingGL=false; }
+}
+paintHotspots(key);
+
+var moved=0;
+pano.addEventListener('pointerdown',function(){ moved=0; });
+addEventListener('pointermove',function(e){ if(e.buttons) moved+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0); });
+pano.addEventListener('click',function(){ if(moved<6) close(); });
+
+window.__viewer={mode:usingGL?'psv':'flat',get viewer(){return viewer;},ROOMS:ROOMS,
+  go:goScene, get position(){return viewer?viewer.getPosition():null;},
+  get fov(){return viewer?viewer.dataHelper.zoomLevelToFov(viewer.getZoomLevel()):null;}};
+</script>
+</body></html>
