@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<title>زد ويست · عمارة E5</title>
+<style>
+html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent}
+.ar{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;direction:rtl;unicode-bidi:plaintext}
+#hero{position:fixed;inset:0;background:#07090f url(hero-desk.png) left center/cover no-repeat}
+#screen{position:fixed;left:0;top:0;width:914px;height:825px;overflow:hidden;
+  transform-origin:0 0;background:#000}
+#screen .shot{position:absolute;inset:0;background:url(e5-screen.png) center/cover no-repeat}
+#screen .tscrim{display:none;position:absolute;left:0;right:0;top:0;height:230px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(4,6,10,.80),rgba(4,6,10,.34) 48%,rgba(4,6,10,0))}
+#screen .bscrim{display:none;position:absolute;left:0;right:0;bottom:0;height:215px;pointer-events:none;
+  background:linear-gradient(to top,rgba(4,6,10,.80),rgba(4,6,10,.32) 48%,rgba(4,6,10,0))}
+#screen .gloss{position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 44px rgba(0,0,0,.20);
+  background:radial-gradient(120% 90% at 88% 96%,rgba(24,74,190,.09),rgba(24,74,190,0) 60%)}
+#ui{position:fixed;inset:0;z-index:6;pointer-events:none;
+  padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 96px);
+  display:flex;flex-direction:column;justify-content:space-between}
+#ui:before{content:"";position:absolute;left:0;right:0;top:0;height:170px;
+  background:linear-gradient(to bottom,rgba(3,5,9,.88),rgba(3,5,9,.34) 55%,rgba(3,5,9,0))}
+#ui:after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;
+  background:linear-gradient(to top,rgba(3,5,9,.9),rgba(3,5,9,.32) 55%,rgba(3,5,9,0))}
+#ui .brand{position:relative;text-align:right}
+#ui .cta{position:relative;text-align:right}
+#ui .floor{position:absolute;right:16px;bottom:31%;display:flex;align-items:center;gap:7px;
+  background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  padding:6px 11px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#ui .floor .ar{color:#fff;font-size:11px;font-weight:600}
+#ui .floor .d{width:7px;height:7px;border-radius:50%;background:#ffc678;box-shadow:0 0 10px #ffc678}
+#ui .brand .a{color:#fff;font-size:19px;font-weight:600;letter-spacing:.1px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#ui .brand .e{color:rgba(255,255,255,.66);font-size:9.5px;letter-spacing:2.2px;margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+
+#ui .cta .a{color:#fff;font-size:17px;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#ui .cta .e{color:rgba(255,255,255,.6);font-size:10px;letter-spacing:.3px;margin-top:5px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#screen .cta .c{color:rgba(255,255,255,.5);font-size:26px;margin-top:14px}
+.pin.off{display:none}
+.pin{position:absolute;width:122px;height:122px;margin:-61px 0 0 -61px;cursor:pointer}
+.pin:after{content:"";position:absolute;left:-12px;top:-12px;right:-12px;bottom:-12px;border-radius:50%}
+.pin .halo{position:absolute;left:6px;top:6px;width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,0,0,.55) 0%,rgba(0,0,0,.28) 55%,rgba(0,0,0,0) 76%)}
+.pin .ring{position:absolute;left:24px;top:24px;width:74px;height:74px;border-radius:50%;
+  border:5px solid rgba(255,198,120,.95);box-sizing:border-box;box-shadow:0 0 22px rgba(255,198,120,.55)}
+.pin .pulse{position:absolute;left:24px;top:24px;width:74px;height:74px;border-radius:50%;
+  border:5px solid rgba(255,214,150,.9);box-sizing:border-box;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.5);opacity:.9}70%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+.pin .core{position:absolute;left:38px;top:38px;width:46px;height:46px;border-radius:50%;
+  background:#fff;border:5px solid rgba(14,14,16,.9);box-sizing:border-box;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+#screen.lit .pin .ring{border-color:#ffdca8;box-shadow:0 0 34px rgba(255,214,150,.95);transition:box-shadow .25s}
+#screen.lit .pin .core{background:#ffdca8;transition:background .25s}
+#screen.lit .pin .pulse{animation:none;opacity:0}
+#disclaim{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:25;
+  pointer-events:none;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.95)}
+#disclaim .a{color:rgba(255,255,255,.86);font-size:10.5px}
+#disclaim .e{color:rgba(255,255,255,.44);font-size:8.5px;letter-spacing:.03em;margin-top:3px;direction:ltr}
+#bay{position:fixed;inset:0;z-index:7;background:#05070a;opacity:0;pointer-events:none;
+  transition:opacity .28s ease;overflow:hidden}
+#bay.on{opacity:1;pointer-events:auto}
+#bayImg{position:absolute;inset:0;background-repeat:no-repeat;background-position:61.5% 39%;
+  transform:scale(1);transition:transform .55s cubic-bezier(.3,0,.2,1)}
+#bay.zoomed #bayImg{transform:scale(1)}
+.bp{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;
+  border:3px solid rgba(255,198,120,.95);box-shadow:0 0 16px rgba(255,198,120,.6);
+  background:rgba(255,255,255,.92);cursor:pointer;transform:scale(0);transition:transform .3s}
+#bay.zoomed .bp{transform:scale(1)}
+#bay.zoomed .bp:nth-of-type(2){transition-delay:.08s}
+#bay.zoomed .bp:nth-of-type(3){transition-delay:.16s}
+#bay.zoomed .bp:nth-of-type(4){transition-delay:.24s}
+#bayCap{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 108px);text-align:right;opacity:0;transition:opacity .3s}
+#bay.zoomed #bayCap{opacity:1}
+#bayCap .a{color:#fff;font-size:17px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#bayCap .e{color:rgba(255,255,255,.62);font-size:10px;margin-top:4px}
+#wash{position:absolute;left:0;right:0;top:34%;height:13%;pointer-events:none;opacity:0;
+  background:linear-gradient(to bottom,rgba(255,198,120,0),rgba(255,198,120,.30) 30%,rgba(255,198,120,.30) 70%,rgba(255,198,120,0));
+  box-shadow:0 0 40px rgba(255,198,120,.25);transition:opacity .5s ease}
+#wash.on{opacity:1}
+</style></head><body>
+<div id="hero"></div>
+<div id="screen">
+  <div class="shot"></div>
+  <div class="tscrim"></div>
+  <div class="bscrim"></div>
+  <div class="gloss"></div>
+  <div id="wash"></div>
+  <span class="pin" data-i="1" style="left:69.2%;top:40%"><b class="halo"></b><b class="pulse"></b><b class="ring"></b><b class="core"></b></span>
+  <span class="pin off" data-i="2" style2="x" style="left:66.0%;top:39%"><b class="halo"></b><b class="pulse" style="animation-delay:.7s"></b><b class="ring"></b><b class="core"></b></span>
+  <span class="pin off" data-i="3" style="left:72.4%;top:39%"><b class="halo"></b><b class="pulse" style="animation-delay:1.4s"></b><b class="ring"></b><b class="core"></b></span>
+  <span class="pin off" data-i="4" style="left:78.8%;top:39%"><b class="halo"></b><b class="pulse" style="animation-delay:2.1s"></b><b class="ring"></b><b class="core"></b></span>
+</div>
+<div id="ui">
+  <div class="brand"><div class="a ar">زد ويست · عمارة E5</div><div class="e">ZED WEST · E5</div></div>
+  <div class="floor"><span class="d"></span><span class="ar">دور نموذجي · عمارة E5</span></div>
+  <div class="cta"><div class="a ar">اختار الشقة</div><div class="e">Choose the flat</div></div>
+</div>
+<div id="bay">
+  <div id="bayImg"></div>
+  <div class="bp" data-i="1" style="left:12%;top:50%"></div>
+  <div class="bp" data-i="2" style="left:38%;top:50%"></div>
+  <div class="bp" data-i="3" style="left:64%;top:50%"></div>
+  <div class="bp" data-i="4" style="left:88%;top:50%"></div>
+  <div id="bayCap"><div class="a ar">اختار نافذة وادخل</div><div class="e">Pick a window and step in</div></div>
+</div>
+<div id="disclaim">
+  <div class="a ar">المساحات وجدول الغرف من بروشور المطوّر، صفحة 39 من الملف، النموذج القياسي 166 م². المشاهد الداخلية تمثيل للوحدة وليست صورًا للمطوّر.</div>
+  <div class="e">Areas and room schedule from the developer's brochure, file p.39, 3 BED STANDARD, 166 m². Interior views are a representation of the unit, not the developer's photographs.</div>
+</div>
+<script>
+(function(){
+  var IMG={w:941,h:2036};
+  var Q=[[31,530],[940,626],[940,1282],[52,1355]];
+  var SW=914, SH=825;
+  function map(){
+    var W=innerWidth,H=innerHeight;
+    var s=Math.max(W/IMG.w,H/IMG.h);
+    var ox=(W-IMG.w*s)/2, oy=(H-IMG.h*s)/2;
+    var q=Q.map(function(p){return [p[0]*s+ox,p[1]*s+oy];});
+    var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+    var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3, dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
+    var a,b,c,d,e,f,g,h;
+    if(Math.abs(dx3)<1e-9&&Math.abs(dy3)<1e-9){a=x1-x0;b=x2-x1;c=x0;d=y1-y0;e=y2-y1;f=y0;g=0;h=0;}
+    else{var det=dx1*dy2-dx2*dy1;
+      g=(dx3*dy2-dx2*dy3)/det; h=(dx1*dy3-dx3*dy1)/det;
+      a=x1-x0+g*x1; b=x3-x0+h*x3; c=x0; d=y1-y0+g*y1; e=y3-y0+h*y3; f=y0;}
+    var m=[a/SW,d/SW,0,g/SW, b/SH,e/SH,0,h/SH, 0,0,1,0, c,f,0,1];
+    document.getElementById('screen').style.transform='matrix3d('+m.join(',')+')';
+  }
+  map(); addEventListener('resize',map);
+  var scr=document.getElementById('screen'), busy=false;
+  Array.prototype.forEach.call(document.querySelectorAll('.pin'),function(p){
+    p.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      if(busy) return; busy=true;
+      scr.classList.add('lit');
+      setTimeout(function(){location.href='room.html?r=02';},560);
+    });
+  });
+})();
+
+function fitPins(){
+  Array.prototype.forEach.call(document.querySelectorAll('.pin'),function(p){
+    var r=p.getBoundingClientRect(); if(!r.width)return;
+    var sc=r.width/122, w=40/sc;
+    p.style.width=w+'px'; p.style.height=w+'px';
+    p.style.margin=(-w/2)+'px 0 0 '+(-w/2)+'px';
+    var k=w/122;
+    [[p.querySelector('.halo'),6,110],[p.querySelector('.ring'),24,74],[p.querySelector('.pulse'),24,74],[p.querySelector('.core'),38,46]].forEach(function(a){
+      var el=a[0]; if(!el)return; el.style.left=(a[1]*k)+'px'; el.style.top=(a[1]*k)+'px';
+      el.style.width=(a[2]*k)+'px'; el.style.height=(a[2]*k)+'px';
+    });
+  });
+}
+function placePill(){
+  var s=document.getElementById('screen').getBoundingClientRect(), f=document.querySelector('#ui .floor');
+  if(!s.width||!f)return;
+  f.style.right=(innerWidth-s.right+14)+'px';
+  f.style.bottom=(innerHeight-s.bottom+14)+'px';
+  f.style.top='auto';
+}
+addEventListener('load',function(){setTimeout(function(){fitPins();placePill();},60);});
+addEventListener('resize',function(){fitPins();placePill();});
+
+
+var bay=document.getElementById('bay'), bayImg=document.getElementById('bayImg');
+function openBay(){
+  bayImg.style.backgroundImage='url(e5-screen.png)';
+  bayImg.style.backgroundSize=(innerWidth/0.15)+'px auto';
+  bay.classList.add('on');
+  requestAnimationFrame(function(){bay.classList.add('zoomed');});
+}
+Array.prototype.forEach.call(document.querySelectorAll('.bp'),function(b){
+  b.addEventListener('click',function(ev){ev.stopPropagation();location.href='room.html?r=02';});
+});
+document.querySelector('.pin').addEventListener('click',function(ev){ev.stopPropagation();
+  if(location.search.indexOf('stage=2')>-1){openBay();return;}
+  location.href='room.html?r=02';},true);
+
+setTimeout(function(){var w=document.getElementById('wash');if(w){w.classList.add('on');setTimeout(function(){w.classList.remove('on');},1200);}},400);
+</script>
+</body></html>
