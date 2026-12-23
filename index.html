@@ -31,13 +31,13 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
 #ui .floor{position:absolute;right:16px;bottom:31%;display:flex;align-items:center;gap:7px;
   background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.16);border-radius:999px;
   padding:6px 11px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#ui .floor .ar{color:#fff;font-size:11px;font-weight:600}
+#ui .floor .ar{color:#fff;font-size:12.5px;font-weight:600}
 #ui .floor .d{width:7px;height:7px;border-radius:50%;background:#ffc678;box-shadow:0 0 10px #ffc678}
-#ui .brand .a{color:#fff;font-size:19px;font-weight:600;letter-spacing:.1px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-#ui .brand .e{color:rgba(255,255,255,.66);font-size:9.5px;letter-spacing:2.2px;margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#ui .brand .a{color:#fff;font-size:19px;font-weight:600;letter-spacing:0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+#ui .brand .e{color:rgba(255,255,255,.82);font-size:12px;letter-spacing:1.6px;margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 
 #ui .cta .a{color:#fff;font-size:17px;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-#ui .cta .e{color:rgba(255,255,255,.6);font-size:10px;letter-spacing:.3px;margin-top:5px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#ui .cta .e{color:rgba(255,255,255,.82);font-size:12px;letter-spacing:0;margin-top:5px;text-shadow:0 1px 8px rgba(0,0,0,.75)}
 #screen .cta .c{color:rgba(255,255,255,.5);font-size:26px;margin-top:14px}
 .pin.off{display:none}
 .pin{position:absolute;width:122px;height:122px;margin:-61px 0 0 -61px;cursor:pointer}
@@ -56,8 +56,8 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
 #screen.lit .pin .pulse{animation:none;opacity:0}
 #disclaim{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:25;
   pointer-events:none;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.95)}
-#disclaim .a{color:rgba(255,255,255,.86);font-size:10.5px}
-#disclaim .e{color:rgba(255,255,255,.44);font-size:8.5px;letter-spacing:.03em;margin-top:3px;direction:ltr}
+#disclaim .a{color:#fff;font-size:13px}
+#disclaim .e{color:rgba(255,255,255,.8);font-size:11.5px;letter-spacing:0;margin-top:4px;direction:ltr}
 #bay{position:fixed;inset:0;z-index:7;background:#05070a;opacity:0;pointer-events:none;
   transition:opacity .28s ease;overflow:hidden}
 #bay.on{opacity:1;pointer-events:auto}
@@ -74,14 +74,14 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
 #bayCap{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 108px);text-align:right;opacity:0;transition:opacity .3s}
 #bay.zoomed #bayCap{opacity:1}
 #bayCap .a{color:#fff;font-size:17px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.8)}
-#bayCap .e{color:rgba(255,255,255,.62);font-size:10px;margin-top:4px}
+#bayCap .e{color:rgba(255,255,255,.82);font-size:12px;margin-top:4px}
 #wash{position:absolute;left:0;right:0;top:34%;height:13%;pointer-events:none;opacity:0;
   background:linear-gradient(to bottom,rgba(255,198,120,0),rgba(255,198,120,.30) 30%,rgba(255,198,120,.30) 70%,rgba(255,198,120,0));
-  box-shadow:0 0 40px rgba(255,198,120,.25);transition:opacity .5s ease}
+  transition:opacity .5s ease}
 #wash.on{opacity:1}
 </style></head><body>
-<div id="hero"></div>
-<div id="screen">
+<div id="hero" aria-hidden="true"></div>
+<div id="screen" aria-hidden="true">
   <div class="shot"></div>
   <div class="tscrim"></div>
   <div class="bscrim"></div>
@@ -92,12 +92,12 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
   <span class="pin off" data-i="3" style="left:72.4%;top:39%"><b class="halo"></b><b class="pulse" style="animation-delay:1.4s"></b><b class="ring"></b><b class="core"></b></span>
   <span class="pin off" data-i="4" style="left:78.8%;top:39%"><b class="halo"></b><b class="pulse" style="animation-delay:2.1s"></b><b class="ring"></b><b class="core"></b></span>
 </div>
-<div id="ui">
+<main id="ui">
   <div class="brand"><div class="a ar">زد ويست · عمارة E5</div><div class="e">ZED WEST · E5</div></div>
   <div class="floor"><span class="d"></span><span class="ar">دور نموذجي · عمارة E5</span></div>
   <div class="cta"><div class="a ar">اختار الشقة</div><div class="e">Choose the flat</div></div>
-</div>
-<div id="bay">
+</main>
+<div id="bay" aria-hidden="true">
   <div id="bayImg"></div>
   <div class="bp" data-i="1" style="left:12%;top:50%"></div>
   <div class="bp" data-i="2" style="left:38%;top:50%"></div>
@@ -105,10 +105,10 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
   <div class="bp" data-i="4" style="left:88%;top:50%"></div>
   <div id="bayCap"><div class="a ar">اختار نافذة وادخل</div><div class="e">Pick a window and step in</div></div>
 </div>
-<div id="disclaim">
+<footer id="disclaim">
   <div class="a ar">المساحات وجدول الغرف من بروشور المطوّر، صفحة 39 من الملف، النموذج القياسي 166 م². المشاهد الداخلية تمثيل للوحدة وليست صورًا للمطوّر.</div>
   <div class="e">Areas and room schedule from the developer's brochure, file p.39, 3 BED STANDARD, 166 m². Interior views are a representation of the unit, not the developer's photographs.</div>
-</div>
+</footer>
 <script>
 (function(){
   var IMG={w:941,h:2036};
