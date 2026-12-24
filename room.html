@@ -22,18 +22,18 @@ html,body{margin:0;height:100%;background:#07090f;overflow:hidden;
   display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;
   background:rgba(12,13,16,.66);border:1px solid rgba(255,255,255,.15);color:#fff;
   font-size:12px;font-weight:600;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#nav{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:24;display:flex;gap:8px}
+#nav{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:24;display:flex;gap:8px}
 #nav #cnt{color:#fff;font-size:12.5px;align-self:center;padding:4px 8px;border-radius:8px;background:rgba(10,11,13,.55);text-shadow:0 1px 6px rgba(0,0,0,.85)}
 #nav a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;
   background:rgba(12,13,16,.7);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:17px;
   text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#pill{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:25;cursor:pointer;
+#pill{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:25;cursor:pointer;
   background:rgba(12,13,16,.74);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.45);transition:opacity .2s}
 #pill .a{color:#fff;font-size:12px;font-weight:600}
 #pill .e{color:rgba(255,255,255,.85);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
 body.sheeton #pill{opacity:0;pointer-events:none}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:78vh;display:flex;flex-direction:column;
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:70vh;padding-bottom:58px;display:flex;flex-direction:column;
   background:rgba(10,11,13,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-top:1px solid rgba(255,255,255,.12);border-radius:20px 20px 0 0;
   transform:translateY(102%);transition:transform .34s cubic-bezier(.22,.8,.2,1)}
@@ -62,6 +62,18 @@ body.sheeton #pill{opacity:0;pointer-events:none}
 #disclaim{flex:0 0 auto;background:#0a0b0d;border-top:1px solid rgba(255,255,255,.1);padding:9px 16px calc(env(safe-area-inset-bottom) + 12px);line-height:1.65}
 #disclaim .e2{color:rgba(255,255,255,.4);font-size:8px;letter-spacing:.02em;direction:ltr;line-height:1.6}
 #disclaim .a{color:rgba(255,255,255,.8);font-size:10px;margin-top:4px;line-height:1.7}
+
+.bar-unit{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;
+  padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);
+  background:rgba(9,10,13,.94);border-top:1px solid rgba(243,240,234,.16);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar-unit .facts{flex:1 1 auto;min-width:0;color:#f3f0ea;font-size:12.5px;line-height:1.5;letter-spacing:0}
+.bar-unit .facts b{color:#c9a86a;font-weight:700}
+.bar-unit .go{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:#c9a86a;color:#151109;font-weight:800;font-size:13px;padding:11px 16px;border-radius:10px;
+  white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.bar-unit .go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:400px){.bar-unit .facts{font-size:11.5px}.bar-unit .go{font-size:12.5px;padding:10px 13px}}
 </style>
 <link rel="stylesheet" href="vendor/photo-sphere-viewer.css">
 <style>
@@ -79,6 +91,18 @@ body.sheeton #pill{opacity:0;pointer-events:none}
 .hs.edge .dot{display:none}
 .hs.edge .arw{display:inline-block}
 .psv-container{background:#0b0c10}
+
+.bar-unit{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;
+  padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);
+  background:rgba(9,10,13,.94);border-top:1px solid rgba(243,240,234,.16);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar-unit .facts{flex:1 1 auto;min-width:0;color:#f3f0ea;font-size:12.5px;line-height:1.5;letter-spacing:0}
+.bar-unit .facts b{color:#c9a86a;font-weight:700}
+.bar-unit .go{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:#c9a86a;color:#151109;font-weight:800;font-size:13px;padding:11px 16px;border-radius:10px;
+  white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.bar-unit .go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:400px){.bar-unit .facts{font-size:11.5px}.bar-unit .go{font-size:12.5px;padding:10px 13px}}
 </style></head><body>
 <div id="pano" aria-hidden="true"></div>
 <main>
@@ -116,6 +140,10 @@ body.sheeton #pill{opacity:0;pointer-events:none}
     <div class="a ar">المساحات وجدول الغرف من بروشور المطوّر، صفحة 39 من الملف، النموذج القياسي 166 م². مجموع الغرف الاثنتي عشرة لا يساوي المساحة الكلية 166 م²، والرقمان من البروشور. المشاهد الداخلية تمثيل للوحدة وليست صورًا للمطوّر، فالبروشور لا يحتوي على أي صورة داخلية لوحدة E5.</div>
     <div class="e2">Areas and room schedule from the developer's brochure, file p.39, 3 BED STANDARD, 166 m². Interior views are a representation of the unit, not the developer's photographs: the brochure contains no interior images of E5.</div>
   </div>
+</div>
+<div class="bar-unit" role="region" aria-label="بيانات الوحدة">
+  <div class="facts"><b>E5</b> · ٣ غرف نوم · ١٦٦ م² · ١٢ غرفة · دور نموذجي</div>
+  <a class="go" href="https://wa.me/201552669559?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%84%D8%B4%D9%82%D8%A9%20E5" rel="noopener">اطلب معاينة</a>
 </div>
 </main>
 <script src="vendor/three147.min.js"></script>
@@ -219,10 +247,10 @@ function paintHotspots(k){
   var d=ROOMS[k].door;
   var h=document.createElement('div'); h.className='hs';
   h.setAttribute('role','button'); h.setAttribute('tabindex','0');
-  h.setAttribute('aria-label',ROOMS[nk].ar);
-  h.innerHTML='<span class="dot"></span><span class="ar">'+ROOMS[nk].ar+'</span><span class="arw" dir="ltr"></span>';
+  h.setAttribute('aria-label','الانتقال إلى '+ROOMS[nk].ar);
+  h.innerHTML='<span class="dot"></span><span class="ar">الباب</span><span class="arw" dir="ltr"></span>';
   h.dataset.long=d.long; h.dataset.lat=d.lat; h.dataset.room=nk;
-  if(ROOMS[k].tour){ h.dataset.tour='1'; h.innerHTML='<span class="dot"></span><span class="ar">التالي · '+ROOMS[nk].ar+'</span><span class="arw" dir="ltr"></span>'; }
+  if(ROOMS[k].tour){ h.dataset.tour='1'; h.innerHTML='<span class="dot"></span><span class="ar">التالي</span><span class="arw" dir="ltr"></span>'; }
   h.addEventListener('click',function(ev){ev.stopPropagation();goScene(nk);});
   hsLayer.appendChild(h);
   placeHotspots();
