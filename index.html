@@ -23,7 +23,7 @@
       radial-gradient(64% 40% at 100% 0%,rgba(8,9,11,.92) 0%,rgba(8,9,11,.62) 42%,rgba(8,9,11,0) 74%),
       linear-gradient(to top,rgba(8,9,11,.94) 0%,rgba(8,9,11,.55) 34%,rgba(8,9,11,.12) 62%,rgba(8,9,11,.42) 100%),
       linear-gradient(to left,rgba(8,9,11,.72),rgba(8,9,11,0) 58%)}
-  .page{position:relative;z-index:2;min-height:100%;display:grid;
+  .page{position:relative;z-index:2;min-height:100%;display:grid;padding-bottom:calc(env(safe-area-inset-bottom) + 80px);
     grid-template-rows:auto 1fr auto;gap:clamp(20px,4vh,40px);
     padding:clamp(18px,3vw,32px) clamp(18px,3.4vw,44px) clamp(20px,3.2vw,36px)}
   .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
@@ -66,6 +66,18 @@
     .foot{gap:12px}
     .page{gap:16px}
   }
+
+.bar-unit{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:12px;
+  padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);
+  background:rgba(9,10,13,.94);border-top:1px solid rgba(243,240,234,.16);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar-unit .facts{flex:1 1 auto;min-width:0;color:#f3f0ea;font-size:12.5px;line-height:1.5;letter-spacing:0}
+.bar-unit .facts b{color:#c9a86a;font-weight:700}
+.bar-unit .go{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+  background:#c9a86a;color:#151109;font-weight:800;font-size:13px;padding:11px 16px;border-radius:10px;
+  white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.bar-unit .go:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:400px){.bar-unit .facts{font-size:11.5px}.bar-unit .go{font-size:12.5px;padding:10px 13px}}
 </style>
 </head>
 <body>
@@ -106,6 +118,10 @@
       <p class="en" dir="ltr" lang="en">Areas and room schedule from the developer's brochure, file p.39, 3 BED STANDARD, 166 m². Interior views are a representation of the unit, not the developer's photographs.</p>
     </div>
   </div>
+<div class="bar-unit" role="region" aria-label="بيانات الوحدة">
+  <div class="facts"><b>E5</b> · ٣ غرف نوم · ١٦٦ م² · ١٢ غرفة · دور نموذجي</div>
+  <a class="go" href="https://wa.me/201552669559?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%84%D8%B4%D9%82%D8%A9%20E5" rel="noopener">اطلب معاينة</a>
+</div>
 </main>
 </body>
 </html>
